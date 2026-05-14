@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:provider_dec/controllers/product_controller.dart';
 import 'package:badges/badges.dart' as badges;
+import 'package:provider_dec/views/productDetailsview.dart';
 class Productsview extends StatelessWidget {
   const Productsview({super.key});
 
@@ -38,7 +39,7 @@ class Productsview extends StatelessWidget {
                 height: 120,
                 width: MediaQuery.sizeOf(context).width,
                 decoration: BoxDecoration(
-                  color: Color(0xf5010237),
+                  color: Color(0xf5000113),
                   borderRadius: BorderRadiusGeometry.circular(10)
                 ),
                 child: Row(children: [
@@ -88,47 +89,52 @@ class Productsview extends StatelessWidget {
                  physics: NeverScrollableScrollPhysics(),
                  itemCount: value.plist!.length,
                  itemBuilder: (BuildContext context, int index) {
-                   return Padding(
-                     padding: const EdgeInsets.symmetric(horizontal: 8.0,vertical: 4),
-                     child: Container(
-                       height: 130,
-                       decoration: BoxDecoration(
-                           borderRadius: BorderRadiusGeometry.circular(10),
-                           color: const Color(0xff000000)
-                       ),
-                       child: Row(children: [
-                         Image.network("${value.plist![index].thumbnail}",height: 120,width: 120,fit: .cover,),
-                         Expanded(child: Container(
-                           padding: EdgeInsets.symmetric(horizontal: 16,vertical: 8),
-                           child: Column(
-                             crossAxisAlignment: .start,
-                             mainAxisAlignment: .center,
-                             children: [
-                             Text("${value.plist![index].title}",style: TextStyle(fontSize:16,fontWeight: FontWeight.w600,color: Colors.white),maxLines: 1,),
-                             Text("${value.plist![index].brand}",style: TextStyle(fontWeight: FontWeight.w400,color: Colors.white),),
-                             SizedBox(height: 10,),
-                             Row(
-                               crossAxisAlignment: .end,
+                   return InkWell(
+                     onTap: (){
+                       Navigator.push(context, MaterialPageRoute(builder: (context) => Productdetailsview(products: value.plist![index]),));
+                     },
+                     child: Padding(
+                       padding: const EdgeInsets.symmetric(horizontal: 8.0,vertical: 4),
+                       child: Container(
+                         height: 130,
+                         decoration: BoxDecoration(
+                             borderRadius: BorderRadiusGeometry.circular(10),
+                             color: const  Color(0xf5000113)
+                         ),
+                         child: Row(children: [
+                           Image.network("${value.plist![index].thumbnail}",height: 120,width: 120,fit: .cover,),
+                           Expanded(child: Container(
+                             padding: EdgeInsets.symmetric(horizontal: 16,vertical: 8),
+                             child: Column(
+                               crossAxisAlignment: .start,
+                               mainAxisAlignment: .center,
                                children: [
-                                 Text("\$${value.plist![index].price}",style: TextStyle(fontWeight: FontWeight.w600,color: Colors.purple),),
-                                 Expanded(child: Container()),
-                                  Container(
-                                    height: 30,
-                                    width: 30,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadiusGeometry.circular(4),
-                                      color: Colors.deepPurple
-                                    ),
-                                      child: Center(child: Icon(Icons.add)))
-                                 
-                               ],
-                             ),
+                               Text("${value.plist![index].title}",style: TextStyle(fontSize:16,fontWeight: FontWeight.w600,color: Colors.white),maxLines: 1,),
+                               Text("${value.plist![index].brand}",style: TextStyle(fontWeight: FontWeight.w400,color: Colors.white),),
+                               SizedBox(height: 10,),
+                               Row(
+                                 crossAxisAlignment: .end,
+                                 children: [
+                                   Text("\$${value.plist![index].price}",style: TextStyle(fontWeight: FontWeight.w600,color: Colors.purple),),
+                                   Expanded(child: Container()),
+                                    Container(
+                                      height: 30,
+                                      width: 30,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadiusGeometry.circular(4),
+                                        color: Colors.deepPurple
+                                      ),
+                                        child: Center(child: Icon(Icons.add)))
 
-                           ],),
-                         ))
-                         
-                       ],),
+                                 ],
+                               ),
 
+                             ],),
+                           ))
+
+                         ],),
+
+                       ),
                      ),
                    );
                  },
